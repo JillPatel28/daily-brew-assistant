@@ -1,0 +1,61 @@
+ticket_id,customer_phone,created_at,channel,message,status
+T501,9876500011,2026-11-26T11:00:00,whatsapp,where is my order??,open
+T502,9876500033,2026-11-26T12:30:00,email,"I never got my coffee, refund please",open
+T503,9876500011,2026-12-04T00:39:31,instagram,"Order still packed, when will it ship?",open
+T504,9876510446,2026-11-23T11:05:41,web,"Order still packed, when will it ship?",open
+T505,9876510347,2026-11-26T11:44:26,web,Where is my order? It has not moved since days.,open
+T506,9876510116,2026-11-20T21:49:46,whatsapp,Need delivery update before weekend.,open
+T507,9876510151,2026-11-22T05:04:05,whatsapp,Want to cancel or check status of my coffee pack.,open
+T508,9876510177,2026-11-30T20:57:11,whatsapp,"Tracking link shows no update, please check!",open
+T509,9876510505,2026-12-10T02:25:17,email,Want to cancel or check status of my coffee pack.,open
+T510,9876510331,2026-12-02T10:44:08,email,Delivery boy did not call and marked returned.,open
+T511,9876510089,2026-12-07T06:47:09,email,"Tracking link shows no update, please check!",open
+T512,9876510495,2026-12-06T06:46:09,email,Please share AWB number for my order.,open
+T513,9876510415,2026-11-23T17:32:43,web,Where is my order? It has not moved since days.,open
+T514,9876510442,2026-11-28T22:54:35,web,Need delivery update before weekend.,open
+T515,9876510447,2026-11-27T10:34:14,email,Delivery boy did not call and marked returned.,open
+T516,9876510468,2026-11-23T06:47:46,whatsapp,Where is my order? It has not moved since days.,open
+T517,9876510295,2026-11-21T16:31:04,web,Want to cancel or check status of my coffee pack.,open
+T518,9876510123,2026-11-22T12:43:55,email,"Order still packed, when will it ship?",closed
+T519,9876510170,2026-11-22T04:20:08,email,"Bottle arrived leaking, can you replace it?",closed
+T520,9876510075,2026-11-28T08:49:49,web,"Bottle arrived leaking, can you replace it?",closed
+T521,9876510369,2026-11-29T20:49:38,instagram,Where is my order? It has not moved since days.,closed
+T522,9876510538,2026-11-28T18:23:32,email,"Bottle arrived leaking, can you replace it?",closed
+T523,9876510118,2026-11-28T21:58:05,email,Where is my order? It has not moved since days.,open
+T524,9876510514,2026-11-19T10:45:44,web,Where is my order? It has not moved since days.,open
+T525,9876510548,2026-12-01T06:24:02,whatsapp,Want to cancel or check status of my coffee pack.,open
+T526,9876510185,2026-11-24T05:06:29,whatsapp,Please share AWB number for my order.,open
+T527,9876510398,2026-11-23T15:59:52,instagram,"Bottle arrived leaking, can you replace it?",open
+T528,9876510587,2026-11-20T13:51:13,instagram,Need delivery update before weekend.,open
+T529,9876510082,2026-11-29T12:33:05,whatsapp,Want to cancel or check status of my coffee pack.,closed
+T530,9876510181,2026-12-07T02:37:35,web,Need delivery update before weekend.,open
+T531,9876510161,2026-12-09T12:42:56,web,Where is my order? It has not moved since days.,open
+T532,9876510117,2026-12-03T14:25:53,instagram,Where is my order? It has not moved since days.,open
+T533,9876510366,2026-11-28T17:06:21,email,"Tracking link shows no update, please check!",closed
+T534,9876510599,2026-12-09T18:07:50,whatsapp,Delivery boy did not call and marked returned.,open
+T535,9876510301,2026-11-19T15:02:14,instagram,Want to cancel or check status of my coffee pack.,open
+T536,9876510535,2026-11-19T08:48:39,email,"Tracking link shows no update, please check!",open
+T537,9876510599,2026-12-05T14:13:07,email,Delivery boy did not call and marked returned.,closed
+T538,9876510006,2026-12-01T11:21:34,web,"Bottle arrived leaking, can you replace it?",open
+T539,9876510391,2026-12-06T11:00:13,instagram,Delivery boy did not call and marked returned.,closed
+T540,9876510190,2026-11-24T20:44:50,web,"Order still packed, when will it ship?",open
+T541,9876510567,2026-11-19T21:54:54,web,Want to cancel or check status of my coffee pack.,open
+T542,9876510571,2026-12-01T03:48:53,web,"Order still packed, when will it ship?",closed
+T543,9876510397,2026-12-03T10:43:49,whatsapp,"Bottle arrived leaking, can you replace it?",open
+T544,9876510486,2026-12-09T19:57:18,whatsapp,Please share AWB number for my order.,open
+T545,9876510190,2026-11-22T17:09:55,whatsapp,"Tracking link shows no update, please check!",open
+T546,9876510135,2026-11-25T01:44:53,email,Want to cancel or check status of my coffee pack.,open
+T547,9876510527,2026-12-09T14:43:13,whatsapp,"Order still packed, when will it ship?",open
+T548,9876510241,2026-12-04T22:31:43,email,Want to cancel or check status of my coffee pack.,open
+T549,9876510106,2026-11-28T13:44:36,whatsapp,"Order still packed, when will it ship?",open
+T550,9876510080,2026-11-19T21:40:14,email,Delivery boy did not call and marked returned.,open
+T551,9876510191,2026-12-02T10:07:11,instagram,Want to cancel or check status of my coffee pack.,open
+T552,9876510269,2026-12-04T12:53:19,web,Want to cancel or check status of my coffee pack.,open
+T553,9876510405,2026-12-02T03:26:52,instagram,Need delivery update before weekend.,open
+T554,9876510161,2026-11-24T16:27:55,instagram,"Order still packed, when will it ship?",open
+T555,9876510216,2026-12-08T21:32:50,instagram,"Order still packed, when will it ship?",open
+T556,9876510187,2026-11-22T09:54:48,email,"Order still packed, when will it ship?",open
+T557,9876510423,2026-11-22T15:09:15,email,Need delivery update before weekend.,closed
+T558,9876510608,2026-11-21T05:06:33,instagram,Need delivery update before weekend.,open
+T559,9876510585,2026-11-24T16:41:53,email,Where is my order? It has not moved since days.,open
+T560,9876510529,2026-11-26T01:37:59,email,Delivery boy did not call and marked returned.,closed

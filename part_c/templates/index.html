@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daily Brew Support — Where Is My Order?</title>
+  <style>
+    :root {
+      --bg: #f7f4ef;
+      --card: #ffffff;
+      --ink: #231914;
+      --muted: #6c5d54;
+      --accent: #6f3e22;
+      --border: #e5ddd3;
+      --danger-bg: #fde8e8;
+      --danger-ink: #9b1c1c;
+      --warn-bg: #fef3c7;
+      --warn-ink: #92400e;
+      --ok-bg: #def7ec;
+      --ok-ink: #03543f;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.45;
+    }
+    header {
+      background: var(--ink);
+      color: #fff;
+      padding: 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    header h1 { margin: 0; font-size: 1.15rem; }
+    header .meta { font-size: 0.85rem; color: #d6c8be; }
+    main { max-width: 1120px; margin: 24px auto; padding: 0 16px; display: grid; gap: 24px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 20px;
+    }
+    h2 { margin: 0 0 12px; font-size: 1.05rem; }
+    .search-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .search-row input {
+      flex: 1;
+      min-width: 220px;
+      padding: 10px 12px;
+      border: 1px solid #cbbeb2;
+      border-radius: 8px;
+      font-size: 0.95rem;
+    }
+    button {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 16px;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    button:hover { opacity: 0.92; }
+    button.secondary { background: #e8dfd6; color: var(--ink); }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      margin-right: 4px;
+    }
+    .badge-danger { background: var(--danger-bg); color: var(--danger-ink); }
+    .badge-warn { background: var(--warn-bg); color: var(--warn-ink); }
+    .badge-ok { background: var(--ok-bg); color: var(--ok-ink); }
+    .badge-muted { background: #eee8e0; color: var(--muted); }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.88rem; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-weight: 600; }
+    tr.flagged { background: #fff7f7; }
+    .ticket-card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      margin-bottom: 14px;
+      background: #fcfaf7;
+    }
+    .ticket-card.flagged { border-color: #f5b5b5; background: #fffafa; }
+    .ticket-head { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+    .ticket-msg { margin: 6px 0 10px; padding: 8px 10px; background: #fff; border-left: 3px solid var(--accent); font-size: 0.9rem; }
+    textarea {
+      width: 100%;
+      min-height: 70px;
+      padding: 8px 10px;
+      border: 1px solid #cbbeb2;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      margin-top: 6px;
+    }
+    .reply-actions { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
+    .sent-note { font-size: 0.82rem; color: var(--ok-ink); font-weight: 600; display: none; }
+    .error-msg { margin-top: 12px; padding: 10px 12px; background: var(--warn-bg); color: var(--warn-ink); border-radius: 8px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Daily Brew — Support Order Lookup</h1>
+    <div class="meta">Reference Today: {{ today }} | Open Tickets: {{ tickets|length }}</div>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>1. Order Search (Phone, Order ID, or AWB)</h2>
+      <form class="search-row" method="get" action="/">
+        <input type="text" name="q" value="{{ query }}" placeholder="e.g. 9876500011, DB10231, or DL883201">
+        <button type="submit">Search</button>
+        {% if query %}
+          <a href="/"><button type="button" class="secondary">Clear</button></a>
+        {% endif %}
+      </form>
+
+      {% if search_result %}
+        {% if search_result.error %}
+          <div class="error-msg">{{ search_result.error }}</div>
+        {% else %}
+          <div style="margin-top: 14px;">
+            <strong>{{ search_result.customer_name }}</strong> ({{ search_result.customer_phone }})
+            — {{ search_result.orders|length }} order(s), newest first
+            {% if search_result.multi_ticket_flag %}
+              <span class="badge badge-warn">{{ search_result.open_ticket_count }} Open Tickets</span>
+            {% endif %}
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>Order ID</th>
+                <th>Created At</th>
+                <th>Status</th>
+                <th>Courier / AWB</th>
+                <th>Items</th>
+                <th>Total</th>
+                <th>Flags</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for o in search_result.orders %}
+              <tr class="{% if o.delayed_flag %}flagged{% endif %}">
+                <td><strong>{{ o.order_id }}</strong></td>
+                <td>{{ o.created_at }}</td>
+                <td><span class="badge badge-muted">{{ o.status }}</span></td>
+                <td>{{ o.courier or "—" }} {% if o.awb %}({{ o.awb }}){% endif %}</td>
+                <td>{{ o.items }}</td>
+                <td>Rs {{ o.total }}</td>
+                <td>
+                  {% if o.delayed_flag %}
+                    <span class="badge badge-danger">Shipped &gt;7d Delay</span>
+                  {% else %}
+                    —
+                  {% endif %}
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        {% endif %}
+      {% endif %}
+    </section>
+
+    <section class="card">
+      <h2>2. Open Support Tickets &amp; Suggested Replies</h2>
+      {% for t in tickets %}
+        <div class="ticket-card {% if t.multi_ticket_flag or (t.latest_order and t.latest_order.delayed_flag) %}flagged{% endif %}">
+          <div class="ticket-head">
+            <div>
+              <strong>{{ t.ticket_id }}</strong> · {{ t.customer_name }}
+              (<a href="/?q={{ t.customer_phone }}">{{ t.customer_phone }}</a>)
+              · <span class="badge badge-muted">{{ t.channel }}</span>
+              · <small>{{ t.created_at }}</small>
+            </div>
+            <div>
+              {% if t.multi_ticket_flag %}
+                <span class="badge badge-warn">{{ t.open_ticket_count }} Open Tickets</span>
+              {% endif %}
+              {% if t.latest_order and t.latest_order.delayed_flag %}
+                <span class="badge badge-danger">Latest Order &gt;7d Shipped</span>
+              {% endif %}
+            </div>
+          </div>
+
+          <div class="ticket-msg">"{{ t.message }}"</div>
+
+          {% if t.latest_order %}
+            <div style="font-size: 0.85rem; color: var(--muted); margin-bottom: 4px;">
+              Latest order: <strong>{{ t.latest_order.order_id }}</strong> · {{ t.latest_order.status }}
+              · {{ t.latest_order.created_at }} · {{ t.latest_order.items }}
+              {% if t.latest_order.courier %} · {{ t.latest_order.courier }} ({{ t.latest_order.awb }}){% endif %}
+            </div>
+          {% else %}
+            <div style="font-size: 0.85rem; color: var(--muted); margin-bottom: 4px;">No orders found for this phone.</div>
+          {% endif %}
+
+          <label style="font-size: 0.82rem; font-weight: 600;">Suggested reply (editable):</label>
+          <textarea>{{ t.suggested_reply }}</textarea>
+          <div class="reply-actions">
+            <button type="button" onclick="markSent(this)">Mark as sent</button>
+            <span class="sent-note">Marked as sent (demo only — no message dispatched).</span>
+          </div>
+        </div>
+      {% endfor %}
+    </section>
+  </main>
+
+  <script>
+    function markSent(btn) {
+      btn.disabled = true;
+      btn.textContent = "Sent";
+      btn.nextElementSibling.style.display = "inline";
+    }
+  </script>
+</body>
+</html>
