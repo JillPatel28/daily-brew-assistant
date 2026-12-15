@@ -155,7 +155,7 @@
                 <td>{{ o.created_at }}</td>
                 <td><span class="badge badge-muted">{{ o.status }}</span></td>
                 <td>{{ o.courier or "—" }} {% if o.awb %}({{ o.awb }}){% endif %}</td>
-                <td>{{ o.items }}</td>
+                <td>{{ o['items'] }}</td>
                 <td>Rs {{ o.total }}</td>
                 <td>
                   {% if o.delayed_flag %}
@@ -198,7 +198,7 @@
           {% if t.latest_order %}
             <div style="font-size: 0.85rem; color: var(--muted); margin-bottom: 4px;">
               Latest order: <strong>{{ t.latest_order.order_id }}</strong> · {{ t.latest_order.status }}
-              · {{ t.latest_order.created_at }} · {{ t.latest_order.items }}
+              · {{ t.latest_order.created_at }} · {{ t.latest_order['items'] }}
               {% if t.latest_order.courier %} · {{ t.latest_order.courier }} ({{ t.latest_order.awb }}){% endif %}
             </div>
           {% else %}
